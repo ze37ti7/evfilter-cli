@@ -46,3 +46,7 @@ test('toHexQuantity formats safe integers', () => {
   assert.equal(toHexQuantity(255), '0xff');
   assert.throws(() => toHexQuantity(-1), /non-negative/);
 });
+
+test('buildFilters rejects zero chunk sizes', () => {
+  assert.throws(() => buildFilters({ fromBlock: 1, toBlock: 2 }, { chunkSize: 0 }), /chunk size/);
+});
